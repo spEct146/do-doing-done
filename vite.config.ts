@@ -6,10 +6,13 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 const escapeReplacementChar = (): Plugin => ({
   name: 'escape-replacement-char',
   enforce: 'post',
-  generateBundle(_, bundle) {
-    for (const file of Object.values(bundle)) {
-      if (file.type === 'asset' && file.fileName.endsWith('.html')) file.source = String(file.source).replaceAll('\uFFFD', '\\uFFFD')
-    }
+  generateBundle: {
+    order: 'post',
+    handler(_, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type === 'asset' && file.fileName.endsWith('.html')) file.source = String(file.source).replaceAll('\uFFFD', '\\uFFFD')
+      }
+    },
   },
 })
 
